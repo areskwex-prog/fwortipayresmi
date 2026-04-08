@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FwortiPay - Top Up Game & Rekber Terpercaya</title>
+	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			line-height: 1.6;
+			color: #333;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			min-height: 100vh;
+		}
+
+		.container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 20px;
+		}
+
+		header {
+			background: rgba(255,255,255,0.95);
+			backdrop-filter: blur(10px);
+			box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+			position: fixed;
+			width: 100%;
+			top: 0;
+			z-index: 1000;
+		}
+
+		nav {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 1rem 0;
+		}
+
+		.logo {
+			font-size: 1.8rem;
+			font-weight: bold;
+			background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			text-decoration: none;
+		}
+
+		.whatsapp-btn {
+			background: #25D366;
+			color: white;
+			padding: 12px 24px;
+			border-radius: 50px;
+			text-decoration: none;
+			font-weight: bold;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			transition: all 0.3s ease;
+			box-shadow: 0 4px 15px rgba(37,211,102,0.4);
+		}
+
+		.whatsapp-btn:hover {
+			transform: translateY(-2px);
+			box-shadow: 0 6px 20px rgba(37,211,102,0.6);
+		}
+
+		.hero {
+			background: linear-gradient(135deg, rgba(102,126,234,0.9), rgba(118,75,162,0.9));
+			color: white;
+			text-align: center;
+			padding: 120px 0 80px;
+			margin-top: 80px;
+		}
+
+		.hero h1 {
+			font-size: 3rem;
+			margin-bottom: 1rem;
+			animation: fadeInUp 1s ease;
+		}
+
+		.hero p {
+			font-size: 1.3rem;
+			margin-bottom: 2rem;
+			animation: fadeInUp 1s ease 0.2s both;
+		}
+
+		.features {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+			gap: 2rem;
+			margin: 4rem 0;
+		}
+
+		.feature-card {
+			background: white;
+			padding: 2rem;
+			border-radius: 20px;
+			text-align: center;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+			transition: all 0.3s ease;
+		}
+
+		.feature-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+		}
+
+		.feature-icon {
+			font-size: 3rem;
+			background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			margin-bottom: 1rem;
+		}
+
+		.games-section {
+			padding: 4rem 0;
+			background: rgba(255,255,255,0.95);
+		}
+
+		.section-title {
+			text-align: center;
+			font-size: 2.5rem;
+			margin-bottom: 3rem;
+			background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+		}
+
+		.games-grid {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+			gap: 2rem;
+		}
+
+		.game-card {
+			background: white;
+			border-radius: 20px;
+			overflow: hidden;
+			box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+			transition: all 0.3s ease;
+			cursor: pointer;
+		}
+
+		.game-card:hover {
+			transform: translateY(-10px);
+			box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+		}
+
+		.game-image {
+			height: 200px;
+			background-size: cover;
+			background-position: center;
+			position: relative;
+		}
+
+		.game-image::after {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			right: 0;
+			bottom: 0;
+			background: linear-gradient(45deg, rgba(255,107,107,0.8), rgba(78,205,196,0.8));
+			opacity: 0;
+			transition: opacity 0.3s ease;
+		}
+
+		.game-card:hover .game-image::after {
+			opacity: 1;
+		}
+
+		.game-info {
+			padding: 1.5rem;
+		}
+
+		.game-title {
+			font-size: 1.4rem;
+			font-weight: bold;
+			margin-bottom: 0.5rem;
+			color: #333;
+		}
+
+		.game-desc {
+			color: #666;
+			margin-bottom: 1rem;
+		}
+
+		.order-btn {
+			background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+			color: white;
+			border: none;
+			padding: 12px 24px;
+			border-radius: 50px;
+			font-weight: bold;
+			width: 100%;
+			cursor: pointer;
+			transition: all 0.3s ease;
+		}
+
+		.order-btn:hover {
+			transform: scale(1.05);
+			box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+		}
+
+		.rekber-section {
+			background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+			color: white;
+			padding: 4rem 0;
+			text-align: center;
+		}
+
+		.contact-section {
+			padding: 4rem 0;
+			background: rgba(255,255,255,0.95);
+			text-align: center;
+		}
+
+		.whatsapp-float {
+			position: fixed;
+			width: 60px;
+			height: 60px;
+			bottom: 40px;
+			right: 40px;
+			background: #25D366;
+			color: #FFF;
+			border-radius: 50px;
+			text-align: center;
+			font-size: 30px;
+			box-shadow: 2px 2px 3px #999;
+			z-index: 100;
+			animation: bounce 2s infinite;
+		}
+
+		.whatsapp-float:hover {
+			background: #128C7E;
+			transform: scale(1.1);
+		}
+
+		footer {
+			background: #333;
+			color: white;
+			text-align: center;
+			padding: 2rem 0;
+		}
+
+		@keyframes fadeInUp {
+			from {
+				opacity: 0;
+				transform: translateY(30px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		@keyframes bounce {
+			0%, 20%, 50%, 80%, 100% {
+				transform: translateY(0);
+			}
+			40% {
+				transform: translateY(-10px);
+			}
+			60% {
+				transform: translateY(-5px);
+			}
+		}
+
+		@media (max-width: 768px) {
+			.hero h1 {
+				font-size: 2rem;
+			}
+			.games-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+</head>
+<body>
+	<header>
+		<nav class="container">
+			<a href="#" class="logo">
+				<i class="fas fa-gamepad"></i> FwortiPay
+			</a>
+			<a href="https://wa.me/6285364428382" class="whatsapp-btn" target="_blank">
+				<i class="fab fa-whatsapp"></i> Order Sekarang
+			</a>
+		</nav>
+	</header>
+
+	<section class="hero">
+		<div class="container">
+			<h1>Top Up Game & Rekber Terpercaya</h1>
+			<p>Proses cepat • Harga termurah • 100% aman atas nama FwortiPay</p>
+			<a href="https://wa.me/6285364428382" class="whatsapp-btn" style="font-size: 1.2rem; padding: 16px 32px;">
+				<i class="fab fa-whatsapp"></i> Chat WhatsApp
+			</a>
+		</div>
+	</section>
+
+	<section class="container">
+		<div class="features">
+			<div class="feature-card">
+				<div class="feature-icon">
+					<i class="fas fa-bolt"></i>
+				</div>
+				<h3>Proses Cepat</h3>
+				<p>Top up selesai dalam 1-5 menit</p>
+			</div>
+			<div class="feature-card">
+				<div class="feature-icon">
+					<i class="fas fa-shield-alt"></i>
+				</div>
+				<h3>100% Aman</h3>
+				<p>Rekber resmi atas nama FwortiPay</p>
+			</div>
+			<div class="feature-card">
+				<div class="feature-icon">
+					<i class="fas fa-tags"></i>
+				</div>
+				<h3>Harga Termurah</h3>
+				<p>Diskon setiap hari untuk semua game</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="games-section">
+		<div class="container">
+			<h2 class="section-title">Game Yang Tersedia</h2>
+			<div class="games-grid">
+				<div class="game-card" onclick="orderGame('Mobile Legends')">
+					<div class="game-image" style="background-image: url('https://i0.wp.com/esportsnesia.com/wp-content/uploads/2020/09/logo-baru-mlbb-696x464.jpg')"></div>
+					<div class="game-info">
+						<div class="game-title">Mobile Legends</div>
+						<div class="game-desc">Diamond mulai Rp1.000</div>
+						<button class="order-btn" onclick="orderGame('Mobile Legends')">
+							<i class="fab fa-whatsapp"></i> Order Diamond
+						</button>
+					</div>
+				</div>
+
+				<div class="game-card" onclick="orderGame('Free Fire')">
+					<div class="game-image" style="background-image: url('https://cdn.vcgamers.com/news/wp-content/uploads/2022/04/ff-logo.jpg')"></div>
+					<div class="game-info">
+						<div class="game-title">Free Fire</div>
+						<div class="game-desc">Diamond mulai Rp5.000</div>
+						<button class="order-btn" onclick="orderGame('Free Fire')">
+							<i class="fab fa-whatsapp"></i> Order Diamond
+						</button>
+					</div>
+				</div>
+
+				<div class="game-card" onclick="orderGame('PUBG Mobile')">
+					<div class="game-image" style="background-image: url('https://wallpaperaccess.com/full/1272737.jpg')"></div>
+					<div class="game-info">
+						<div class="game-title">PUBG Mobile</div>
+						<div class="game-desc">UC mulai Rp10.000</div>
+						<button class="order-btn" onclick="orderGame('PUBG Mobile')">
+							<i class="fab fa-whatsapp"></i> Order UC
+						</button>
+					</div>
+				</div>
+
+				<div class="game-card" onclick="orderGame('Genshin Impact')">
+					<div class="game-image" style="background-image: url('https://logos-world.net/wp-content/uploads/2023/05/Genshin-Impact-Logo.jpg')"></div>
+					<div class="game-info">
+						<div class="game-title">Genshin Impact</div>
+						<div class="game-desc">Genesis Crystal mulai Rp15.000</div>
+						<button class="order-btn" onclick="orderGame('Genshin Impact')">
+							<i class="fab fa-whatsapp"></i> Order Crystal
+						</button>
+					</div>
+				</div>
+
+				<div class="game-card" onclick="orderGame('Valorant')">
+					<div class="game-image" style="background-image: url('https://images.wallpapersden.com/image/download/valorant-logo-art_bGZubWuUmZqaraWkpJRpbWllrWdpZWU.jpg')"></div>
+					<div class="game-info">
+						<div class="game-title">Valorant</div>
+						<div class="game-desc">Points mulai Rp20.000</div>
+						<button class="order-btn" onclick="orderGame('Valorant')">
+							<i class="fab fa-whatsapp"></i> Order Points
+						</button>
+					</div>
+				</div>
+
+				<div class="game-card" onclick="orderGame('Roblox')">
+					<div class="game-image" style="background-image: url('https://www.freepnglogos.com/uploads/roblox/roblox-logo-roblox-symbol-meaning-history-and-evolution-3.jpg')"></div>
+					<div class="game-info">
+						<div class="game-title">Roblox</div>
+						<div class="game-desc">Robux mulai Rp10.000</div>
+						<button class="order-btn" onclick="orderGame('Roblox')">
+							<i class="fab fa-whatsapp"></i> Order Robux
+						</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="rekber-section">
+		<div class="container">
+			<h2 class="section-title" style="color: white; -webkit-text-fill-color: white;">Layanan Rekber FwortiPay</h2>
+			<p style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem;">
+				Jual beli akun game, item, skin dengan rekening bersama resmi FwortiPay. 
+				Dana hanya dilepas setelah pembeli konfirmasi menerima barang.
+			</p>
+			<a href="https://wa.me/6285364428382" class="whatsapp-btn" style="font-size: 1.2rem; padding: 16px 32px;">
+				<i class="fab fa-whatsapp"></i> Pesan Rekber Sekarang
+			</a>
+		</div>
+	</section>
+
+	<section class="contact-section">
+		<div class="container">
+			<h2 class="section-title">Cara Order Mudah</h2>
+			<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+				<div>
+					<i class="fas fa-gamepad" style="font-size: 3rem; color: #ff6b6b; margin-bottom: 1rem;"></i>
+					<h3>Pilih Game</h3>
+					<p>Klik game yang ingin di top up</p>
+				</div>
+				<div>
+					<i class="fab fa-whatsapp" style="font-size: 3rem; color: #25D366; margin-bottom: 1rem;"></i>
+					<h3>Chat WA</h3>
+					<p>Kirim pesan ke 085364428382</p>
+				</div>
+				<div>
+					<i class="fas fa-credit-card" style="font-size: 3rem; color: #4ecdc4; margin-bottom: 1rem;"></i>
+					<h3>Bayar & Terima</h3>
+					<p>Bayar via transfer, top up otomatis masuk</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<a href="https://wa.me/6285364428382?text=Saya%20mau%20order%20top%20up%20game%20dari%20FwortiPay" class="whatsapp-float" target="_blank">
+		<i class="fab fa-whatsapp"></i>
+	</a>
+
+	<footer>
+		<div class="container">
+			<p>&copy; 2024 FwortiPay. Top Up Game & Rekber Terpercaya. WhatsApp: 085364428382</p>
+		</div>
+	</footer>
+
+	<script>
+		function orderGame(gameName) {
+			const message = `Halo admin FwortiPay!%0A%0ASaya ingin order top up ${gameName}%0AID/User: %0ANominal: %0A%0ATerima kasih!`;
+			window.open(`https://wa.me/6285364428382?text=${message}`, '_blank');
+		}
+
+		// Smooth scroll untuk anchor links
+		document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+			anchor.addEventListener('click', function (e) {
+				e.preventDefault();
+				document.querySelector(this.getAttribute('href')).scrollIntoView({
+					behavior: 'smooth'
+				});
